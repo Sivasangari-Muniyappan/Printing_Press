@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Printing Press</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">Thangam<span> Offset</span></div>
+
+    <nav>
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="order.html">Order</a></li>
+        <li><a href="track.html">Track Order</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li id="loginNav"><a href="login.html">Login</a></li>
+
+
+        </ul>
+    </nav>
+</header>
+
+<!--slideshow-->
+<div class="slider" id="slider">
+
+    <div class="slides">
+
+        <div class="slide active">
+            <img src="img1.jpg">
+            <div class="content">
+                <h1>Poster Printing</h1>
+                <p>High quality large format printing</p>
+                <a href="banner_printing_product.html" class="btn">View</a>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="img3.jpg">
+            <div class="content">
+                <h1>Stickers & Labels</h1>
+                <p>Custom stickers for your brand</p>
+                <a href="sticker_printing_product.html" class="btn">View</a>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="img2.jpg">
+            <div class="content">
+                <h1>Visiting Cards</h1>
+                <p>Premium business cards printing</p>
+                <a href="visiting_card_product.html" class="btn">View</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Arrows -->
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+
+    <!-- Dots -->
+    <div class="dots"></div>
+
+</div>
+
+
+
+<!-- Services -->
+<section class="services">
+
+    <h2>Perfection In <span>Printing</span></h2>
+
+    <div class="service-grid">
+
+        <div class="card">
+            <img src="offset.jpg">
+            <h3>Offset Printing</h3>
+        </div>
+
+        <div class="card">
+            <img src="banner.jpg">
+            <h3>Banner Printing</h3>
+        </div>
+
+        <div class="card">
+            <img src="digital.jpg">
+            <h3>Digital Printing</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- About Section -->
+<section class="about">
+
+    <div class="about-text">
+        <h1>About Us</h1>
+        <p>
+            We provide high quality printing services for banners,
+            visiting cards, brochures and posters with modern machines.
+        </p>
+    </div>
+
+    <div class="about-img">
+        <img src="abtus.jpg">
+    </div>
+
+</section>
+
+
+
+<!-- Technology Section -->
+
+<section class="technology">
+
+    <div class="tech-img">
+        <img src="technology.jpg">
+    </div>
+
+    <div class="tech-text">
+
+        <h2>Using The Latest <span>Technology</span></h2>
+
+        <p>
+            Our printing press uses advanced technology machines
+            to deliver high quality prints with fast delivery.
+        </p>
+
+        <a href="login.html">
+            <button >Get Started</button>
+        </a>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- Stats -->
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>10+</h2>
+        <p>Years Experience</p>
+    </div>
+
+    <div class="stat">
+        <h2>3000+</h2>
+        <p>Projects Finished</p>
+    </div>
+
+    <div class="stat">
+        <h2>1200+</h2>
+        <p>Satisfied Clients</p>
+    </div>
+
+
+
+</section>
+
+
+
+<!-- Footer -->
+
+<footer>
+
+    <h2>Join Our Newsletter</h2>
+    <button>Subscribe</button>
+
+    <p>© 2026 Printing Press System</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+
+<!-- ROBOT ICON -->
+<div id="chat-icon">
+    <img src="chatbot.png" alt="bot">
+</div>
+
+<!-- CHAT BOX -->
+<div id="chat-container">
+
+    <div id="chat-header">
+        🤖CHATBOT SUPPORTER
+        <span onclick="toggleChat()">✖</span>
+    </div>
+
+    <div id="chat-messages"></div>
+
+    <div id="chat-input">
+        <input type="text" id="userInput" placeholder="Type message...">
+        <button onclick="chatbotSendMessage()">Send</button>
+    </div>
+
+</div>
+<script src="chatbot.js"></script>
+<link rel="stylesheet" href="chatbot.css">
+
+</body>
+</html>

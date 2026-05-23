@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile Page</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* GENERAL */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-family: Arial;
+            margin:0;
+            background:#f5f5f5;
+            font-family: 'Poppins', sans-serif;
+        }
+
+          .navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:black;
+    padding:15px 50px;
+}
+
+/* Logo */
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:white;
+}
+
+.logo span{
+    color:orange;
+}
+
+/* Menu */
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+    margin:0;
+    padding:0;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+/* Hover effect */
+
+nav ul li a:hover{
+    color:orange;
+}
+
+        /* PROFILE ICON */
+        .profile-menu {
+            position: relative;
+        }
+
+        .profile-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            display: none;
+            flex-direction: column;
+            min-width: 150px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .dropdown a {
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+        }
+
+        .dropdown a:hover {
+            background: #f2f2f2;
+        }
+
+        /* PROFILE SECTION */
+        .profile-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 80px);
+            background: #ffffff;
+            min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+        }
+
+        .profile-container {
+    background: white;
+    padding: 40px;
+    width: 380px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+        .profile-container h2 {
+            margin-bottom: 20px;
+        }
+
+        .profile-container input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .profile-container button {
+            background: orange;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">Thangam<span> Offset</span></div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="order.html">Order</a></li>
+           <!--  <li><a href="track.html">Track Order</a></li> -->
+            <li><a href="about.html">About Us</a></li>
+
+            <!-- LOGIN -->
+            <li id="loginNav">
+                <a href="#" onclick="login()">Login</a>
+            </li>
+
+            <!-- PROFILE ICON -->
+            <li id="profileNav" class="profile-menu" style="display:none;">
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                     class="profile-icon"
+                     onclick="toggleMenu()">
+
+                <div class="dropdown" id="dropdownMenu">
+                    <a href="#">My Profile</a>
+                    <a href="#" onclick="logout()">Logout</a>
+                </div>
+            </li>
+
+        </ul>
+    </nav>
+</header>
+
+<!-- PROFILE FORM -->
+<section class="profile-section">
+
+    <div class="profile-container">
+        <h2>Personal Details</h2>
+
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <input type="text" placeholder="Phone Number">
+        <input type="text" placeholder="Address">
+
+        <button>Save Details</button>
+    </div>
+
+</section>
+
+<script>
+
+    /* Toggle dropdown */
+    function toggleMenu() {
+        let menu = document.getElementById("dropdownMenu");
+        menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+
+    /* Fake login */
+    function login() {
+        localStorage.setItem("loggedIn", "true");
+        checkLogin();
+    }
+
+    /* Logout */
+    function logout() {
+        localStorage.removeItem("loggedIn");
+        checkLogin();
+    }
+
+    /* Check login status */
+    function checkLogin() {
+        if(localStorage.getItem("loggedIn") === "true") {
+            document.getElementById("loginNav").style.display = "none";
+            document.getElementById("profileNav").style.display = "block";
+        } else {
+            document.getElementById("loginNav").style.display = "block";
+            document.getElementById("profileNav").style.display = "none";
+        }
+    }
+
+    /* Run on load */
+    window.onload = checkLogin;
+
+    window.onload = function(){
+
+    let user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if(user){
+        document.getElementById("loginNav").innerHTML =
+        `<a href="#" onclick="logout()">👤 ${user.name} (Logout)</a>`;
+    }
+}
+
+function logout(){
+    localStorage.removeItem("currentUser");
+    localStorage.removeItem("role");
+    window.location.href = "login.html";
+}
+
+</script>
+<!-- ROBOT ICON -->
+<div id="chat-icon">
+    <img src="chatbot.png" alt="bot">
+</div>
+
+<!-- CHAT BOX -->
+<div id="chat-container">
+
+    <div id="chat-header">
+        🤖CHATBOT SUPPORTER
+        <span onclick="toggleChat()">✖</span>
+    </div>
+
+    <div id="chat-messages"></div>
+
+    <div id="chat-input">
+        <input type="text" id="userInput" placeholder="Type message...">
+        <button onclick="chatbotSendMessage()">Send</button>
+    </div>
+
+</div>
+<script src="chatbot.js"></script>
+<link rel="stylesheet" href="chatbot.css">
+</body>
+</html>

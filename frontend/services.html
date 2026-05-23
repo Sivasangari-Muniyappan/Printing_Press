@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Services - Thangam Offset</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<!-- Navbar -->
+<header class="navbar">
+
+    <div class="logo">Thangam <span>Offset</span></div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li id="loginNav"><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+
+<!-- Services Section -->
+
+<section class="services-page">
+
+    <h1>Our Printing Services</h1>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <img src="offset2.jpg">
+            <h3>Offset Printing</h3>
+            <p>High quality bulk printing for books, brochures and magazines.</p>
+            <a href="offset_product.html"> <button>View Products</button> </a>
+        </div>
+
+        <div class="service-card">
+            <img src="digital2.jpg">
+            <h3>Digital Printing</h3>
+            <p>Fast digital printing for posters, flyers and marketing materials.</p>
+            <a href="digital_product.html"> <button>View Products</button> </a>
+        </div>
+
+        <div class="service-card">
+            <img src="banner2.jpg">
+            <h3>Banner Printing</h3>
+            <p>Durable banner printing for events, shops and advertisements.</p>
+            <a href="banner_printing_product.html"> <button>View Products</button> </a>
+        </div>
+
+
+        <div class="service-card">
+            <img src="visiting.jpg">
+            <h3>Visiting Cards</h3>
+            <p>Professional visiting card printing with premium finish.</p>
+            <a href="visiting_card_product.html"> <button>View Products</button> </a>
+        </div>
+
+        <div class="service-card">
+            <img src="sticker.jpg">
+            <h3>Sticker / Labels</h3>
+            <p>Custom stickers and labels for product branding.</p>
+            <a href="sticker_printing_product.html"> <button>View Products</button> </a>
+        </div>
+
+        <div class="service-card">
+            <img src="invitation.jpg">
+            <h3>Invitation Printing</h3>
+            <p>Beautiful invitation cards for weddings, birthdays, and special events with customizable designs.</p>
+            <a href="invitation_printing_products.html"> <button>View Products</button> </a>
+        </div>
+
+        <div class="service-card">
+            <img src="greeting.jpg">
+            <h3>Greeting card Printing</h3>
+            <p>Personalized greeting cards for festivals, celebrations, and special occasions.</p>
+            <a href="greeting_card_products.html"> <button>View Products</button> </a>
+        </div>
+
+        <div class="service-card">
+            <img src="calendar.jpg">
+            <h3>Calendar Printing</h3>
+            <p>Custom wall and desk calendars for businesses, promotions, and personal use.</p>
+            <a href="calendar_products.html"> <button>View Products</button> </a>
+        </div>
+
+        <div class="service-card">
+            <img src="largeformat.jpg">
+            <h3>Large-Format Printing</h3>
+            <p>High quality large format prints signage, and exhibition displays.</p>
+            <a href="large_format_products.html"> <button>View Products</button> </a>
+        </div>
+
+    </div>
+
+</section>
+<!-- ROBOT ICON -->
+<div id="chat-icon">
+    <img src="chatbot.png" alt="bot">
+</div>
+
+<!-- CHAT BOX -->
+<div id="chat-container">
+
+    <div id="chat-header">
+        🤖CHATBOT SUPPORTER
+        <span onclick="toggleChat()">✖</span>
+    </div>
+
+    <div id="chat-messages"></div>
+
+    <div id="chat-input">
+        <input type="text" id="userInput" placeholder="Type message...">
+        <button onclick="chatbotSendMessage()">Send</button>
+    </div>
+
+</div>
+<script>
+  window.onload = function(){
+
+    let user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if(user){
+        document.getElementById("loginNav").innerHTML =
+        `<a href="#" onclick="logout()">👤 ${user.name} (Logout)</a>`;
+    }
+}
+
+function logout(){
+    localStorage.removeItem("currentUser");
+    localStorage.removeItem("role");
+    window.location.href = "login.html";
+}
+</script>
+<script src="chatbot.js"></script>
+<link rel="stylesheet" href="chatbot.css">
+
+<footer>
+    <p>© 2026 Thangam Offset Printing System</p>
+</footer>
+
+</body>
+</html>

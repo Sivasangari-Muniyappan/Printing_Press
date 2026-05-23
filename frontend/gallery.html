@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery - Thangam Offset</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background:#f5f5f5;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:black;
+            padding:15px 50px;
+        }
+
+        .logo{
+            color:white;
+            font-size:26px;
+            font-weight:bold;
+        }
+
+        .logo span{
+            color:orange;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:30px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:orange;
+        }
+
+        /* TITLE SECTION */
+        .gallery-title{
+            text-align:center;
+            padding:50px 20px 20px;
+        }
+
+        .gallery-title h1{
+            font-size:42px;
+            color:#222;
+        }
+
+        .gallery-title p{
+            color:#666;
+            margin-top:10px;
+            font-size:16px;
+        }
+
+        /* GALLERY GRID */
+        .gallery-container{
+            width:90%;
+            margin:40px auto;
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+            gap:25px;
+        }
+
+        /* IMAGE CARD */
+        .gallery-card{
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .gallery-card:hover{
+            transform:translateY(-8px);
+        }
+
+        .gallery-card img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+            transition:0.3s;
+        }
+
+        .gallery-card:hover img{
+            transform:scale(1.05);
+        }
+
+        /* IMAGE CONTENT */
+        .gallery-content{
+            padding:15px;
+            text-align:center;
+        }
+
+        .gallery-content h3{
+            color:#222;
+            margin-bottom:8px;
+        }
+
+        .gallery-content p{
+            color:#666;
+            font-size:14px;
+        }
+
+        /* FOOTER */
+        footer{
+            background:black;
+            color:white;
+            text-align:center;
+            padding:18px;
+            margin-top:40px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            Thangam<span> Offset</span>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="track.html">Track Order</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li id="loginNav"><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- TITLE -->
+    <section class="gallery-title">
+
+        <h1>Our Printing Gallery</h1>
+
+        <p>
+            Explore our latest printing works, creative designs,
+            and customized products
+        </p>
+
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-container">
+
+        <!-- IMAGE 1 -->
+        <div class="gallery-card">
+
+            <img src="brochure.jpg" alt="Brochure">
+
+            <div class="gallery-content">
+                <h3>Brochure Printing</h3>
+                <p>Premium brochure designs with high-quality printing.</p>
+            </div>
+
+        </div>
+
+        <div class="gallery-card">
+
+            <img src="magazine.jpg" alt="Magazine">
+
+            <div class="gallery-content">
+                <h3>Magazine Printing</h3>
+                <p>Modern magazine layouts with premium quality finish.</p>
+            </div>
+
+        </div>
+        
+        <div class="gallery-card">
+
+            <img src="flyers.jpg" alt="Flyer">
+
+            <div class="gallery-content">
+                <h3>Flyer Printing</h3>
+                <p>High-resolution flyer printing for promotions.</p>
+            </div>
+
+        </div>
+        
+        <div class="gallery-card">
+
+            <img src="poster.jpg" alt="Poster">
+
+            <div class="gallery-content">
+                <h3>Poster Design</h3>
+                <p>Creative posters for advertisements and events.</p>
+            </div>
+
+        </div>
+        
+    
+        <div class="gallery-card">
+
+            <img src="certificate.jpg" alt="certificate">
+
+            <div class="gallery-content">
+                <h3>Certificate Printing</h3>
+                <p>Premium certificate printing for institutions and events.</p>
+            </div>
+
+        </div>
+
+
+        
+        <div class="gallery-card">
+
+            <img src="photo.jpg" alt="Photos print">
+
+            <div class="gallery-content">
+                <h3>Photo Printing</h3>
+                <p>High quality photo prints with vibrant colors.</p>
+            </div>
+
+        </div>
+
+        <div class="gallery-card">
+
+            <img src="wallposter.jpg" alt="Photos print">
+
+            <div class="gallery-content">
+                <h3>Wall Poster</h3>
+                <p>Durable wall posters to attract customers.</p>
+            </div>
+
+        </div>
+
+   
+        <div class="gallery-card">
+
+            <img src="standee.jpg" alt="Photos print">
+
+            <div class="gallery-content">
+                <h3>Roll-Up Banner</h3>
+                <p>Portable roll-up banners for events and exhibitions.</p>
+            </div>
+
+        </div>
+        <div class="gallery-card">
+
+            <img src="shop.jpg" alt="Photos print">
+
+            <div class="gallery-content">
+                <h3>Shop Banner</h3>
+                <p>Custom shop banners for outdoor advertising.</p>
+            </div>
+
+        </div>
+        
+
+        <!-- IMAGE 2 -->
+        <div class="gallery-card">
+
+            <img src="standard.jpg" alt="Poster">
+
+            <div class="gallery-content">
+                <h3>Visiting card</h3>
+                <p>Professional business card with clean design.</p>
+            </div>
+
+        </div>
+
+        <!-- IMAGE 6 -->
+        <div class="gallery-card">
+
+            <img src="sticker.jpg" alt="Sticker">
+
+            <div class="gallery-content">
+                <h3>Sticker Printing</h3>
+                <p>Custom stickers available in different shapes and sizes.</p>
+            </div>
+
+        </div>
+
+        <div class="gallery-card">
+
+            <img src="invitation.jpg" alt="Invitation">
+
+            <div class="gallery-content">
+                <h3>Invitation Cards</h3>
+                <p>Elegant invitation cards for special occasions.</p>
+            </div>
+
+        </div>
+
+
+        
+        <div class="gallery-card">
+
+            <img src="greeting.jpg" alt="Greeting">
+
+            <div class="gallery-content">
+                <h3>Greeting Card</h3>
+                <p>Personalized greeting cards for festivals, celebrations, and special occasions.</p>
+            </div>
+
+        </div>
+
+      
+        <div class="gallery-card">
+
+            <img src="calendar.jpg" alt="Banner">
+
+            <div class="gallery-content">
+                <h3>Calendar Printing</h3>
+                <p>Custom wall and desk calendars for businesses, promotions, and personal use.</p>
+            </div>
+
+        </div>
+
+  
+        <div class="gallery-card">
+
+            <img src="signboard.jpg" alt="Banner">
+
+            <div class="gallery-content">
+                <h3>Signboard</h3>
+                <p>High quality large format prints signage, and exhibition displays.</p>
+            </div>
+
+        </div>
+
+       
+        
+
+        
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Thangam Offset | All Rights Reserved
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,599 @@
+body{
+font-family: Arial;
+margin:0;
+background:#f5f5f5;
+font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:black;
+    padding:15px 50px;
+}
+
+/* Logo */
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:white;
+}
+
+.logo span{
+    color:orange;
+}
+
+/* Menu */
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+    margin:0;
+    padding:0;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+/* Hover effect */
+
+nav ul li a:hover{
+    color:orange;
+}
+
+/* Slides container */
+/* SLIDER */
+.slider {
+    position: relative;
+    width: 85%;
+    height: 500px;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+/* Slides */
+.slides {
+    display: flex;
+    transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Image with zoom animation */
+.slide img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    filter: brightness(85%);
+    transition: transform 4s ease;
+}
+
+
+/* Zoom effect */
+.slide.active img {
+    transform: scale(1.1);
+}
+
+/* Content */
+.content {
+    position: absolute;
+    bottom:60px;
+    top: 45%;
+    left: 80px;
+    transform: none;
+    color: white;
+}
+.content {
+    animation: slideUp 1s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content h1 {
+     font-size: 50px;
+     font-weight: 700;
+     margin-bottom: 1px;
+}
+
+.content p {
+
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.btn {
+    background: linear-gradient(45deg, orange, #ffb347);
+    color: black;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #ff9900, orange);
+}
+/* Arrows */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    font-size: 25px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+/* Dots */
+.dots {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+.dots span {
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    display: inline-block;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.dots .active {
+    opacity: 1;
+    background: orange;
+}
+/* text on image */
+
+.text{
+position:absolute;
+bottom:30px;
+left:40px;
+background:rgba(0,0,0,0.6);
+color:white;
+padding:10px 20px;
+font-size:24px;
+border-radius:5px;
+}
+/* About */
+.about{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:60px 80px;
+gap:40px;
+}
+
+.about-text{
+flex:1;
+max-width:500px;
+}
+
+.about-img img{
+width:500px;
+height:300px;
+object-fit:cover;
+border-radius:10px;
+}
+
+
+
+/* Services */
+
+.services{
+background:#111;
+color:white;
+text-align:center;
+padding:60px;
+}
+
+.services span{
+color:orange;
+}
+
+.service-grid{
+display:flex;
+justify-content:center;
+gap:30px;
+}
+
+.card{
+width:300px;
+color: black;
+text-align:center;
+background:white;
+padding:20px;
+border-radius:15px;
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+
+/* Technology */
+
+.technology{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:60px 80px;
+gap:40px;
+background-color:#eee;
+}
+
+.tech-img img{
+width:500px;
+height:300px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.tech-text{
+max-width:500px;
+}
+
+.tech-text span{
+color:orange;
+}
+
+.tech-text button{
+background:orange;
+border:none;
+padding:10px 20px;
+margin-top:20px;
+cursor:pointer;
+}
+
+
+
+/* Stats */
+
+.stats{
+display:flex;
+justify-content:space-around;
+background:white;
+padding:40px;
+text-align:center;
+}
+
+
+
+/* Footer */
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+footer button{
+background:orange;
+border:none;
+padding:10px 20px;
+}
+.login-body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#f2f2f2;
+font-family:Arial;
+}
+
+.login-container{
+background:linear-gradient(135deg, #e6e6e6, #ffffffe4);
+padding:40px;
+width:350px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.login-container h2{
+margin-bottom:20px;
+}
+
+.login-container input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:5px;
+}
+
+.login-container button{
+width:100%;
+padding:12px;
+background:orange;
+border:none;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.login-container button:hover{
+background:#ff8c00;
+}
+
+/* Services Page */
+
+.services-page{
+padding:60px;
+text-align:center;
+}
+
+.services-page h1{
+margin-bottom:40px;
+}
+
+.service-container{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.service-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.service-card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.service-card button{
+margin-top:15px;
+background:orange;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+border-radius:5px;
+}
+
+/*LOGIN PAGE CSS*/
+    /* Login Section (below navbar) */
+.login-section {
+    height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+}
+
+/* Login Box */
+.login-container {
+    background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+    padding: 40px;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+}
+
+.login-container input,
+.login-container select {
+    width: 95%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* Button */
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, orange, #ffb347);
+    border: none;
+    color: black;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.login-container button:hover {
+    transform: scale(1.05);
+}
+
+/* Link */
+.login-container a {
+    color: orange;
+    text-decoration: none;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* BODY BACKGROUND (Grey Gradient) */
+body{
+    background: linear-gradient(135deg, #f2f2f2, #e6e6e6);
+    min-height:100vh;
+}
+
+/* NAVBAR (same style keep) */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:black;
+    padding:15px 50px;
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:orange;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+}
+
+nav ul li a:hover{
+    color:orange;
+}
+
+/* CENTER SECTION */
+.login-section{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:85vh;
+}
+
+.login-container{
+    width:420px; /* increased */
+    background:white;
+    padding:50px 40px; /* more space */
+    border-radius:20px;
+
+    /* 🔥 STRONG SHADOW (visible) */
+    box-shadow: 
+        0 10px 30px rgba(0,0,0,0.2),
+        0 0 20px rgba(255,165,0,0.3);
+
+    text-align:center;
+    transition:0.3s;
+}
+
+/* Hover effect (modern feel) */
+.login-container:hover{
+    transform: translateY(-5px);
+}
+
+/* TITLE */
+.login-container h2{
+    margin-bottom:25px;
+    font-size:26px;
+}
+
+/* INPUT FIELDS */
+.login-container input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+
+    border:1px solid #ddd;
+    border-radius:10px;
+
+    outline:none;
+    transition:0.3s;
+}
+
+/* INPUT FOCUS EFFECT */
+.login-container input:focus{
+    border-color:orange;
+    box-shadow:0 0 5px rgba(255,165,0,0.4);
+}
+
+/* BUTTON */
+.login-container button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+
+    background: linear-gradient(90deg, orange, #ffb347);
+    color:black;
+
+    font-weight:600;
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+/* BUTTON HOVER */
+.login-container button:hover{
+    background: linear-gradient(90deg, #ff9800, #ffa726);
+    transform: scale(1.02);
+}
+
+/* REGISTER TEXT */
+.login-container p{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.login-container a{
+    color:orange;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.login-container a:hover{
+    text-decoration:underline;
+}

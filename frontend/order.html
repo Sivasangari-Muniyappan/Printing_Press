@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Page</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* BODY */
+        body{
+            font-family:'Poppins',sans-serif;
+            margin:0;
+            background:#f5f5f5;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:black;
+            padding:15px 50px;
+        }
+        .logo{
+            color:white;
+            font-size:24px;
+            font-weight:bold;
+        }
+        .logo span{ color:orange; }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:30px;
+        }
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-weight:600;
+        }
+
+        /* 🔥 CONTAINER FIXED */
+        .order-container{
+    max-width:900px;
+    margin:40px auto;
+    min-height:80vh;
+}
+
+/* NEW: center only empty box */
+.empty-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:80px;
+}
+
+        /* PRODUCT */
+        .product-box{
+            display:flex;
+            gap:20px;
+            margin-bottom:20px;
+            border-bottom:1px solid #eee;
+            padding-bottom:15px;
+        }
+        .product-box img{
+            width:120px;
+            border-radius:10px;
+        }
+
+        /* BUTTONS */
+        button{
+            padding:8px 15px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+        .custom-btn{ background:#333; color:white; }
+        .remove-btn{ background:red; color:white; margin-left:10px; }
+        .place-btn{
+            background:orange;
+            color:white;
+            width:100%;
+            margin-top:20px;
+            padding:12px;
+        }
+
+        /* 🔥 EMPTY UI FIXED PERFECTLY */
+        .empty-cart{
+            width:350px;
+            margin:0 auto;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+            position:relative;
+            top:-40px; /* 👈 lifts slightly upward */
+        }
+        .empty-cart img{
+            width:200px;
+        }
+        .empty-cart button{
+            margin-top:20px;
+            padding:12px 25px;
+            background:#2ecc71;
+            border:none;
+            color:white;
+            border-radius:20px;
+        }
+
+        /* CUSTOM */
+        .custom-box{
+            display:none;
+            margin-top:20px;
+        }
+        input, textarea, select{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            border-radius:5px;
+            border:1px solid #ccc;
+        }
+
+        /* TRACKING */
+        .tracking{
+            display:none;
+            margin-top:30px;
+        }
+
+        /* TIMELINE */
+        .timeline-item{
+            display:flex;
+            align-items:center;
+            margin-bottom:20px;
+            opacity:0.3;
+        }
+        .timeline-item.active{
+            opacity:1;
+        }
+        .circle{
+            width:40px;
+            height:40px;
+            border-radius:50%;
+            background:#ddd;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin-right:15px;
+        }
+        .timeline-item.active .circle{
+            background:orange;
+            color:white;
+        }
+        hr{
+    border: none;
+    height: 1px;
+    background: #f5f5f5;
+    margin: 15px 0;
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Thangam <span>Offset</span></div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+            <li id="loginNav"><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="order-container">
+
+    <h2 style="text-align:center;">Order Details</h2>
+
+    <div id="productSection"></div>
+
+    <div class="custom-box" id="customBox"></div>
+
+    <button class="place-btn" id="placeBtn" onclick="placeOrder()">Confirm Order</button>
+
+   <!-- <div class="tracking" id="trackingBox">
+        <h3>Order Tracking</h3>
+
+        <div class="timeline">
+
+            <div class="timeline-item active">
+                <div class="circle">✔</div>
+                <div><h4>Order Confirmed</h4></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="circle">🖨</div>
+                <div><h4>Printing</h4></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="circle">🚚</div>
+                <div><h4>Transit</h4></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="circle">📍</div>
+                <div><h4>Delivered</h4></div>
+            </div>
+
+        </div>
+    </div>-->
+
+</div>
+
+<script>
+
+    /* LOAD ORDER */
+    function loadOrder(){
+
+    let items = JSON.parse(localStorage.getItem("orderItems")) || [];
+    let section = document.getElementById("productSection");
+
+    /* EMPTY UI */
+    if(items.length === 0){
+
+    section.innerHTML = `
+    <div class="empty-wrapper">
+    <div class="empty-cart">
+    <img src="emptycart.jpg">
+    <h2>No Orders Yet</h2>
+    <p>Place an order to get started</p>
+    <a href="services.html">
+    <button>Go to Services</button>
+    </a>
+    </div>
+    </div>
+    `;
+
+    document.getElementById("placeBtn").style.display = "none";
+    document.getElementById("trackingBox").style.display = "none";
+
+    return;
+    }
+
+    document.getElementById("placeBtn").style.display = "block";
+
+    section.innerHTML = "";
+
+    items.forEach((item, index)=>{
+
+    section.innerHTML += `
+    <div class="product-box">
+    <img src="${item.image}">
+    <div>
+    <h3>${item.name}</h3>
+    <p>${item.desc}</p>
+    <p><b>Price:</b> ₹${item.price}</p>
+    <p><b>Quantity:</b> ${item.quantity}</p>
+
+    <button class="custom-btn" onclick="showCustomize('${item.name}')">Customize</button>
+    <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+    </div>
+    </div>
+    `;
+    });
+    }
+
+    /* REMOVE */
+    function removeItem(index){
+    let items = JSON.parse(localStorage.getItem("orderItems"));
+    items.splice(index,1);
+    localStorage.setItem("orderItems", JSON.stringify(items));
+    loadOrder();
+    }
+
+    /* CUSTOMIZE */
+function showCustomize(name){
+
+    let box = document.getElementById("customBox");
+
+    let items = JSON.parse(localStorage.getItem("orderItems")) || [];
+    let item = items.find(i => i.name === name) || {};
+
+    let html = `<h3>Customize ${name}</h3>`;
+
+    /* =========================
+       STICKERS (NEW + OLD SUPPORT)
+    ========================= */
+    if(
+        (item.type && item.type === "sticker") || 
+        name.toLowerCase().includes("sticker") ||
+        name.toLowerCase().includes("label")
+    ){
+        html += `
+        <label>Type</label>
+        <select>
+            <option>Transparent</option>
+            <option>Vinyl</option>
+            <option>Paper</option>
+        </select>
+
+        <label>Shape</label>
+        <select>
+            <option>Round</option>
+            <option>Square</option>
+            <option>Rectangle</option>
+            <option>Pentagon</option>
+            <option>Custom Shape</option>
+        </select>
+
+        <label>Size</label>
+        <input type="text" placeholder="Enter size (cm)">
+        `;
+    }
+
+    /* =========================
+       POSTER / PHOTO / CERTIFICATE
+    ========================= */
+    else if(
+        name.toLowerCase().includes("poster") ||
+        name.toLowerCase().includes("photo") ||
+        name.toLowerCase().includes("certificate")
+    ){
+        html += `
+        <label>Size</label>
+        <select>
+            <option>A4</option>
+            <option>A3</option>
+            <option>A2</option>
+        </select>
+
+        <label>Finish</label>
+        <select>
+            <option>Matte</option>
+            <option>Glossy</option>
+        </select>
+        `;
+    }
+
+    /* =========================
+       DEFAULT (ALL OTHER PRODUCTS)
+    ========================= */
+    else{
+        html += `
+        <label>Size</label>
+        <select>
+            <option>Small</option>
+            <option>Medium</option>
+            <option>Large</option>
+        </select>
+
+        <label>Color</label>
+        <select>
+            <option>Full Color</option>
+            <option>B/W</option>
+        </select>
+        `;
+    }
+
+    html += `
+<hr>
+
+<label>Quantity</label>
+<input type="number" min="1" value="1">
+
+<label>Upload Design</label>
+<input type="file">
+
+<label>Content / Notes</label>
+<textarea placeholder="Type what you want printed..."></textarea>
+`;
+
+    box.innerHTML = html;
+    box.style.display = "block";
+}
+
+function placeOrder(){
+
+    let user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if(!user){
+        alert("Please login to place order!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    // 👉 DO NOT DELETE orderItems here
+
+    window.location.href = "address.html";
+}
+
+    window.onload = function(){
+
+    // ✅ Load order items
+    loadOrder();
+
+    // ✅ Show logged in user
+    let user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if(user){
+        document.getElementById("loginNav").innerHTML =
+        `<a href="#" onclick="logout()">👤 ${user.name} (Logout)</a>`;
+    }
+}
+
+function logout(){
+    localStorage.removeItem("currentUser");
+    localStorage.removeItem("role");
+    window.location.href = "login.html";
+}
+
+</script>
+<!-- ROBOT ICON -->
+<div id="chat-icon">
+    <img src="chatbot.png" alt="bot">
+</div>
+
+<!-- CHAT BOX -->
+<div id="chat-container">
+
+    <div id="chat-header">
+        🤖CHATBOT SUPPORTER
+        <span onclick="toggleChat()">✖</span>
+    </div>
+
+    <div id="chat-messages"></div>
+
+    <div id="chat-input">
+        <input type="text" id="userInput" placeholder="Type message...">
+        <button onclick="chatbotSendMessage()">Send</button>
+    </div>
+
+</div>
+<script src="chatbot.js"></script>
+<link rel="stylesheet" href="chatbot.css">
+</body>
+</html>

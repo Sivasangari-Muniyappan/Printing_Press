@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About & Contact | Thangam Offset</title>
+
+    <style>
+
+        *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+        }
+
+        /* NAVBAR */
+
+        nav{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:18px 80px;
+        background:#111;
+        color:white;
+        }
+
+        nav h2 span{
+        color:orange;
+        }
+
+        nav ul{
+        display:flex;
+        list-style:none;
+        gap:30px;
+        }
+
+        nav ul li a{
+        color:white;
+        text-decoration:none;
+        font-weight:500;
+        font-weight:bold;
+        }
+
+        nav ul li a:hover{
+        color:orange;
+        }
+
+        /* ABOUT SECTION */
+
+        .about{
+        padding:80px 10%;
+        display:flex;
+        align-items:center;
+        gap:60px;
+        }
+
+        .about img{
+        width:420px;
+        border-radius:10px;
+        }
+
+        .about-text h1{
+        font-size:40px;
+        margin-bottom:20px;
+        }
+
+        .about-text span{
+        color:orange;
+        }
+
+        .about-text p{
+        line-height:1.7;
+        color:#555;
+        font-size:16px;
+        }
+
+        /* STATS */
+
+        .stats{
+        background:#111;
+        color:white;
+        display:flex;
+        justify-content:center;
+        gap:80px;
+        padding:60px 20px;
+        text-align:center;
+        }
+
+        .stats h2{
+        font-size:35px;
+        color:orange;
+        }
+
+        /* CONTACT */
+
+        .contact{
+        padding:80px 10%;
+        display:flex;
+        gap:80px;
+        }
+
+        .contact-info h2{
+        font-size:35px;
+        margin-bottom:20px;
+        }
+
+        .contact-info p{
+        margin-bottom:10px;
+        color:#555;
+        }
+
+        .contact-form input,
+        .contact-form textarea{
+        width:100%;
+        padding:12px;
+        margin-bottom:15px;
+        border:1px solid #ccc;
+        border-radius:5px;
+        }
+
+        .contact-form button{
+        padding:12px 25px;
+        background:orange;
+        border:none;
+        color:white;
+        font-size:16px;
+        border-radius:5px;
+        cursor:pointer;
+        }
+
+        .contact-form button:hover{
+        background:#ff8800;
+        }
+
+        /* FOOTER */
+
+        footer{
+        background:#111;
+        color:white;
+        text-align:center;
+        padding:20px;
+        margin-top:40px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <h2>Thangam <span>Offset</span></h2>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="order.html">Order</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li id="loginNav"><a href="login.html">Login</a></li>
+    </ul>
+
+</nav>
+
+<!-- ABOUT SECTION -->
+
+<section class="about">
+
+    <img src="logo.png">
+
+    <div class="about-text">
+
+        <h1>About <span>Our Printing Press</span></h1>
+
+        <p>
+            Thangam Offset Printing Press has been providing professional printing services
+            for businesses, organizations, and individuals. Our services include visiting
+            cards, banners, brochures, invitations, posters, and digital printing.
+        </p>
+
+        <br>
+
+        <p>
+            We focus on high-quality printing, fast delivery, and customer satisfaction.
+            Our integrated printing management system allows customers to place orders
+            online and track their printing progress easily.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- EXPERIENCE STATS -->
+
+<section class="stats">
+
+    <div>
+        <h2>10+</h2>
+        <p>Years Experience</p>
+    </div>
+
+    <div>
+        <h2>3000+</h2>
+        <p>Orders Completed</p>
+    </div>
+
+    <div>
+        <h2>1200+</h2>
+        <p>Happy Customers</p>
+    </div>
+
+    <div>
+        <h2>15+</h2>
+        <p>Printing Machines</p>
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact">
+
+    <div class="contact-info">
+
+        <h2>Contact Us</h2>
+
+        <p><b>Address:</b> Poonthotam Tamil Nadu</p>
+        <p><b>Phone:</b> +91 9865777235 </p>
+        <p><b>Email:</b> thangamoffset@gmail.com</p>
+
+    </div>
+
+    <div class="contact-form">
+
+        <form>
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <textarea rows="5" placeholder="Your Message"></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 Thangam Offset Printing Press</p>
+
+</footer>
+
+</body>
+
+<script>
+window.onload = function(){
+
+    let user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if(user){
+        document.getElementById("loginNav").innerHTML =
+        `<a href="#" onclick="logout()">👤 ${user.name} (Logout)</a>`;
+    }
+}
+
+function logout(){
+    localStorage.removeItem("currentUser");
+    localStorage.removeItem("role");
+    window.location.href = "login.html";
+}
+</script>
+</html>

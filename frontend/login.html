@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Printing Press</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:'Poppins',sans-serif;
+            background: linear-gradient(135deg,#f5f5f5,#ffffff);
+        }
+
+        /* NAVBAR */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:black;
+            padding:15px 50px;
+        }
+
+        .logo{
+            color:white;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .logo span{
+            color:orange;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:30px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-weight:600;
+        }
+
+        nav ul li a:hover{
+            color:orange;
+        }
+
+        /* LOGIN SECTION */
+        .login-section{
+            min-height:calc(100vh - 80px);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        /* LOGIN BOX */
+        .login-container{
+            background:white;
+            padding:40px;
+            width:420px;
+            border-radius:15px;
+
+            box-shadow:
+            0 10px 30px rgba(0,0,0,0.2),
+            0 0 20px rgba(255,165,0,0.3);
+
+            text-align:center;
+        }
+
+        .login-container h2{
+            margin-bottom:20px;
+        }
+
+        /* INPUT */
+        .login-container input{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border-radius:8px;
+            border:2px solid #ddd;
+            outline:none;
+            transition:0.3s;
+        }
+
+        /* 🔥 YELLOW GLOW */
+        .login-container input:focus{
+            border-color:orange;
+            box-shadow:0 0 10px orange;
+        }
+
+        /* BUTTON */
+        .login-container button{
+            width:100%;
+            padding:12px;
+            background:linear-gradient(45deg,orange,#ffb347);
+            border:none;
+            border-radius:25px;
+            color:white;
+            font-weight:bold;
+            cursor:pointer;
+            margin-top:10px;
+            transition:0.3s;
+        }
+
+        .login-container button:hover{
+            transform:scale(1.05);
+        }
+
+        .login-container a{
+            color:orange;
+            text-decoration:none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Thangam<span> Offset</span></div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="login-section">
+
+    <div class="login-container">
+
+        <h2>Login</h2>
+
+        <form onsubmit="handleLogin(event)">
+
+            <input type="email" placeholder="Enter Email" required>
+
+            <input type="password" placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>Don't have an account? <a href="register.html">Register</a></p>
+
+    </div>
+
+</section>
+
+<script>
+function handleLogin(event){
+    event.preventDefault();
+
+    let email = document.querySelector('input[type="email"]').value;
+    let password = document.querySelector('input[type="password"]').value;
+
+    // 🔴 ADMIN LOGIN
+    if(email === "siva@gmail.com" && password === "1478523690"){
+        localStorage.setItem("role", "admin");
+        window.location.href = "admin.html";
+        return;
+    }
+
+    // 🟢 USER LOGIN
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let found = users.find(u => u.email === email && u.password === password);
+
+    if(found){
+        localStorage.setItem("role", "user");
+        localStorage.setItem("currentUser", JSON.stringify(found));
+
+        window.location.href = "index.html";
+    }else{
+        alert("User not found! Please register.");
+        window.location.href = "register.html"; // 🔥 redirect
+    }
+}
+</script>
+
+<!-- CHATBOT -->
+<div id="chat-icon">
+    <img src="chatbot.png" alt="bot">
+</div>
+
+<div id="chat-container">
+    <div id="chat-header">
+        🤖 CHATBOT SUPPORTER
+        <span onclick="toggleChat()">✖</span>
+    </div>
+
+    <div id="chat-messages"></div>
+
+    <div id="chat-input">
+        <input type="text" id="userInput" placeholder="Type message...">
+        <button onclick="chatbotSendMessage()">Send</button>
+    </div>
+</div>
+
+<script src="chatbot.js"></script>
+<link rel="stylesheet" href="chatbot.css">
+
+</body>
+</html>

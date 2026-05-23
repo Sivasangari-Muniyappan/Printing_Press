@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register - Printing Press</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(to right, #f3f3f3, #ffffff);
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:black;
+    padding:15px 50px;
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+.logo span{ color:orange; }
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+}
+nav ul li a:hover{ color:orange; }
+
+/* REGISTER SECTION */
+.register-section{
+    min-height: calc(100vh - 80px);
+    display:flex;
+    justify-content:center;
+    align-items:flex-start; /* 🔥 important */
+
+    padding-top:80px; /* 🔥 creates gap from navbar */
+}
+
+/* REGISTER BOX */
+.register-container{
+    background:white;
+    padding:50px;
+    width:420px;
+    border-radius:20px;
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.15),
+        0 0 20px rgba(255,165,0,0.2);
+
+    text-align:center;
+    transition:0.3s;
+}
+
+.register-container:hover{
+    transform: translateY(-5px);
+}
+
+.register-container h2{
+    margin-bottom:20px;
+}
+
+/* INPUTS */
+.register-container input{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:14px;
+
+    transition:0.3s;
+}
+
+/* 🔥 YELLOW GLOW ON CLICK */
+.register-container input:focus{
+    outline:none;
+    border:2px solid rgba(255, 166, 0, 0.779);
+
+    box-shadow:
+        0 0 5px orange,
+        0 0 5px rgba(255,165,0,0.4);
+}
+
+/* BUTTON */
+.register-container button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+
+    background: linear-gradient(45deg, orange, #ffb347);
+    border:none;
+    border-radius:25px;
+
+    font-weight:bold;
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.register-container button:hover{
+    transform:scale(1.05);
+}
+
+/* LINK */
+.register-container p{
+    margin-top:15px;
+}
+.register-container a{
+    color:orange;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">Thangam<span> Offset</span></div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- REGISTER FORM -->
+<section class="register-section">
+
+    <div class="register-container">
+
+        <h2>Create Account</h2>
+
+        <form onsubmit="registerUser(event)">
+
+            <input type="text" id="name" placeholder="Full Name" required>
+
+            <input type="email" id="email" placeholder="Email" required>
+
+            <input type="text" id="phone" placeholder="Phone Number" required>
+
+            <input type="password" id="password" placeholder="Password" required>
+
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p>Already have an account? <a href="login.html">Login</a></p>
+
+    </div>
+
+</section>
+
+<script>
+
+function registerUser(event){
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    // ✅ PASSWORD CHECK
+    if(password !== confirmPassword){
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // 🔴 CHECK IF USER ALREADY EXISTS
+    let exists = users.find(u => u.email === email);
+
+    if(exists){
+        alert("User already exists! Please login.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    // 🟢 SAVE USER
+    let newUser = {
+        name: name,
+        email: email,
+        phone: phone,
+        password: password
+    };
+
+    users.push(newUser);
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    // 🔥 AUTO LOGIN AFTER REGISTER (Professional touch)
+    localStorage.setItem("currentUser", JSON.stringify(newUser));
+    localStorage.setItem("role", "user");
+
+    alert("Registration Successful!");
+
+    // Redirect to home
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

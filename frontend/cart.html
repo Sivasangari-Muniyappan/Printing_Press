@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cart - Thangam Offset</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:'Poppins',sans-serif;
+            background:#f5f5f5;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:black;
+            padding:15px 50px;
+        }
+
+        .logo{
+            color:white;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .logo span{
+            color:orange;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:30px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-weight:600;
+        }
+
+        /* MAIN LAYOUT */
+        .cart-wrapper{
+            display:flex;
+            gap:40px;
+            padding:40px;
+        }
+
+        /* LEFT SIDE */
+        .cart-items{
+            flex:2;
+        }
+
+        /* CART ITEM */
+        .cart-item{
+            display:flex;
+            gap:20px;
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            margin-bottom:20px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cart-item img{
+            width:175px;
+            height:200px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+
+        /* DETAILS */
+        .item-details{
+            flex:1;
+        }
+
+        .item-details h3{
+            margin:0;
+        }
+
+        .item-details p{
+            color:#666;
+        }
+
+        .price{
+            font-weight:bold;
+            margin-top:5px;
+        }
+
+        /* QUANTITY */
+        .quantity{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin-top:10px;
+        }
+
+        .quantity button{
+            width:30px;
+            height:30px;
+            border:none;
+            background:orange;
+            color:white;
+            border-radius:50%;
+            cursor:pointer;
+        }
+      .quantity input{
+    width:70px;
+    padding:6px;
+    text-align:center;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+        /* ACTIONS */
+        .actions{
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .remove-btn{
+            background:red;
+            color:white;
+            border:none;
+            padding:10px;
+            border-radius:20px;
+            cursor:pointer;
+        }
+
+        /* RIGHT SIDE */
+        .cart-summary{
+            flex:1;
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            height:fit-content;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .summary-row{
+            display:flex;
+            justify-content:space-between;
+            margin:10px 0;
+        }
+
+        .total{
+            font-weight:bold;
+            font-size:18px;
+        }
+
+        .order-btn{
+            width:100%;
+            padding:12px;
+            background:orange;
+            border:none;
+            border-radius:20px;
+            cursor:pointer;
+            margin-top:15px;
+            color:white;
+            font-weight:600;
+        }
+
+        /* EMPTY CART */
+        .empty-cart{
+            text-align:center;
+            margin:80px auto;
+        }
+
+        .empty-cart img{
+            width:220px;
+            opacity:0.8;
+        }
+
+        .empty-cart button{
+            margin-top:20px;
+            padding:12px 25px;
+            background:#2ecc71;
+            border:none;
+            color:white;
+            border-radius:20px;
+            cursor:pointer;
+        }
+        .empty-cart{
+    width:350px;
+    margin:0px auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align: center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    position: relative;
+    /*top: -40px;*/
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Thangam<span> Offset</span></div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About us</a> </li>
+            <li id="loginNav"><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="cart-wrapper">
+
+    <!-- CART ITEMS -->
+    <div class="cart-items" id="cartContainer"></div>
+    
+    <!-- SUMMARY -->
+    <div class="cart-summary" id="summaryBox">
+        <h3>Order Summary</h3>
+
+        <div class="summary-row">
+            <span>Items Total</span>
+            <span id="itemsTotal">₹0</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Delivery</span>
+            <span>₹50</span>
+        </div>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <span id="finalTotal">₹0</span>
+        </div>
+
+        <button class="order-btn" onclick="checkout()">Proceed to Order</button>
+    </div>
+
+</div>
+
+<script>
+
+    /* LOAD CART */
+    function loadCart(){
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let container = document.getElementById("cartContainer");
+
+        let total = 0;
+
+        /* EMPTY CART */
+        if(cart.length === 0){
+
+            
+            container.innerHTML = `
+            <h2 style="text-align:center;">Product Details</h2>
+            <div class="empty-cart">
+                <img src="emptycart.jpg">
+                <h2>Your Cart is Empty</h2>
+                <p>Add items to get started</p>
+                <a href="services.html">
+                    <button>Go Home</button>
+                </a>
+            </div>
+            `;
+
+            document.getElementById("summaryBox").style.display = "none";
+            return;
+        }
+
+        /* SHOW ORDER SUMMARY */
+        document.getElementById("summaryBox").style.display = "block";
+
+        container.innerHTML = "";
+
+        cart.forEach((item, index)=>{
+
+            let subtotal = item.price * item.quantity;
+            total += subtotal;
+
+            container.innerHTML += `
+            <div class="cart-item">
+
+                <img src="${item.image}">
+
+                <div class="item-details">
+                    <h3>${item.name}</h3>
+                    <p>${item.desc}</p>
+
+                    <div class="price">₹${item.price}</div>
+
+                    <!-- ✅ UPDATED QUANTITY SECTION -->
+                    <div class="quantity">
+                        <button onclick="changeQty(${index}, -1)">-</button>
+
+                        <input type="number" value="${item.quantity}" min="1"
+                               onchange="updateQty(${index}, this.value)">
+
+                        <button onclick="changeQty(${index}, 1)">+</button>
+                    </div>
+
+                    <div>Subtotal: ₹${subtotal}</div>
+                </div>
+
+                <div class="actions">
+                    <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                </div>
+
+            </div>
+            `;
+        });
+
+        document.getElementById("itemsTotal").innerText = "₹" + total;
+        document.getElementById("finalTotal").innerText = "₹" + (total + 50);
+    }
+
+    /* CHANGE QUANTITY (+ -) */
+    function changeQty(index, change){
+        let cart = JSON.parse(localStorage.getItem("cart"));
+
+        cart[index].quantity += change;
+
+        if(cart[index].quantity <= 0){
+            cart[index].quantity = 1;
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        loadCart();
+    }
+
+    /* ✅ NEW FUNCTION (DIRECT INPUT) */
+    function updateQty(index, value){
+
+        let cart = JSON.parse(localStorage.getItem("cart"));
+
+        let qty = parseInt(value);
+
+        if(isNaN(qty) || qty < 1){
+            qty = 1;
+        }
+
+        cart[index].quantity = qty;
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        loadCart();
+    }
+
+    /* REMOVE ITEM */
+    function removeItem(index){
+        let cart = JSON.parse(localStorage.getItem("cart"));
+
+        cart.splice(index,1);
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        loadCart();
+    }
+
+    /* CHECKOUT */
+    function checkout(){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(cart.length === 0){
+        alert("Cart is empty!");
+        return;
+    }
+
+    // Store cart for order page
+    localStorage.setItem("orderItems", JSON.stringify(cart));
+
+    // Move to order page
+    window.location.href = "order.html";
+}
+
+    
+
+window.onload = function(){
+
+    loadCart();
+    let user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if(user){
+        document.getElementById("loginNav").innerHTML =
+        `<a href="#" onclick="logout()">👤 ${user.name} (Logout)</a>`;
+    }
+}
+
+function logout(){
+    localStorage.removeItem("currentUser");
+    localStorage.removeItem("role");
+    window.location.href = "login.html";
+}
+
+</script>
+<!-- ROBOT ICON -->
+<div id="chat-icon">
+    <img src="chatbot.png" alt="bot">
+</div>
+
+<!-- CHAT BOX -->
+<div id="chat-container">
+
+    <div id="chat-header">
+        🤖CHATBOT SUPPORTER
+        <span onclick="toggleChat()">✖</span>
+    </div>
+
+    <div id="chat-messages"></div>
+
+    <div id="chat-input">
+        <input type="text" id="userInput" placeholder="Type message...">
+        <button onclick="chatbotSendMessage()">Send</button>
+    </div>
+
+</div>
+<script src="chatbot.js"></script>
+<link rel="stylesheet" href="chatbot.css">
+</body>
+</html>

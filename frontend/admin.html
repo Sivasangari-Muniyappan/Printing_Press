@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+
+<style>
+body{font-family:Poppins;background:#f5f5f5;margin:0;}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:black;
+    padding:15px 50px;
+}
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:white;
+}
+.logo span{ color:orange; }
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+/* Box */
+.box{
+background:white;
+margin:20px auto;
+padding:20px;
+border-radius:10px;
+max-width:700px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+select,button{
+padding:10px;
+margin-top:10px;
+cursor:pointer;
+}
+
+.logout{
+position:fixed;
+top:620px;
+right:20px;
+background:red;
+color:white;
+border:none;
+padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Thangam<span> Offset</span></div>
+    <nav>
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
+</header>    
+
+<h2 style="text-align:center;">Admin Panel</h2>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+<div id="orders"></div>
+
+<script>
+
+/* 🔐 ADMIN CHECK */
+window.onload = function(){
+    let role = localStorage.getItem("role");
+
+    if(role !== "admin"){
+        alert("Access Denied!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    loadOrders();
+}
+
+/* LOAD ORDERS */
+function loadOrders(){
+
+fetch("http://localhost:8080/orders")
+.then(res => res.json())
+.then(data => {
+
+let html = "";
+
+data.forEach(order => {
+
+    // 🔥 PARSE ITEMS
+    let items = JSON.parse(order.items);
+
+    let itemsHTML = "";
+
+    items.forEach(item => {
+        itemsHTML += `
+        <div style="margin-left:15px;">
+            🧾 ${item.name} | ₹${item.price} | Qty: ${item.quantity}
+        </div>
+        `;
+    });
+
+html += `
+<div class="box">
+
+<h3>Order ID: ${order.id}</h3>
+
+<p><b>Name:</b> ${order.name}</p>
+<p><b>Phone:</b> ${order.phone}</p>
+<p><b>Address:</b> ${order.address}</p>
+<p><b>Payment:</b> ${order.payment}</p>
+
+<hr>
+
+<h4>🛒 Ordered Items:</h4>
+${itemsHTML}
+
+<hr>
+
+<p><b>Status:</b> ${order.status}</p>
+
+<select onchange="updateStatus(${order.id}, this.value)">
+    <option ${order.status==="Confirmed"?"selected":""}>Confirmed</option>
+    <option ${order.status==="Printing"?"selected":""}>Printing</option>
+    <option ${order.status==="Out for Delivery"?"selected":""}>Out for Delivery</option>
+    <option ${order.status==="Delivered"?"selected":""}>Delivered</option>
+</select>
+
+</div>
+`;
+
+});
+
+document.getElementById("orders").innerHTML = html;
+
+});
+}
+
+/* UPDATE STATUS */
+function updateStatus(id, status){
+
+fetch("http://localhost:8080/orders/" + id, {
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({status})
+})
+.then(res => res.json())
+.then(data => {
+    alert("Status Updated!");
+    loadOrders();
+});
+}
+
+/* LOGOUT */
+function logout(){
+    localStorage.removeItem("role");
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>
